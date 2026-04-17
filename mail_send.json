@@ -1,0 +1,273 @@
+{
+  "name": "mail_send",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Project",
+        "formDescription": "Excel sheet project",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Client name",
+              "placeholder": "Enter name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "exampla@gmail.com"
+            },
+            {
+              "fieldLabel": "Project Name",
+              "placeholder": "Website Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Start Date",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Project Description ",
+              "placeholder": "Add description "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f3352de3-68da-43e3-a9cf-8ad35d871c75",
+      "name": "On form submission",
+      "webhookId": "a969504c-2ca3-450f-b8dc-e53686b56714"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1b2UMw_bkDSWOzpgqMrQLY51odo9UrbMVU-16prPBfY8",
+          "mode": "list",
+          "cachedResultName": "n8n-new",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1b2UMw_bkDSWOzpgqMrQLY51odo9UrbMVU-16prPBfY8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1b2UMw_bkDSWOzpgqMrQLY51odo9UrbMVU-16prPBfY8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Client name",
+              "displayName": "Client name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Project Name",
+              "displayName": "Project Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Start Date",
+              "displayName": "Start Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Project Description ",
+              "displayName": "Project Description ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0f330582-0b5d-4ed1-b1ec-a3bd112efebd",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "57IVlmRcM72eqTO2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "=C0AMGQPTEKF",
+          "mode": "id"
+        },
+        "text": "=New project submission!  Client: {{ $json['Client name'] }} Email: {{ $json.Email }} Project: {{ $json['Project Name'] }} Start Date: {{ $json['Start Date'] }} Description: {{ $json['Project Description '] }} Submitted at: {{ $json.submittedAt }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        192,
+        208
+      ],
+      "id": "88c3a5a6-a85f-4d60-8418-8c89335c652c",
+      "name": "Send a message",
+      "webhookId": "f3a27c54-4c85-45cd-a0b6-bfb0cf341a55",
+      "credentials": {
+        "slackApi": {
+          "id": "IjvBkc9WMyDqMUwQ",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "={{ $json['Project Name'] }}",
+        "message": "={{ $('On form submission').item.json['Project Description '] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "788a8571-2bf2-4c44-9b1c-ca532bdd4fe3",
+      "name": "Send a message1",
+      "webhookId": "d5d8ba81-7903-4aa0-bec8-e3b1d6471534",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmxTQN1z2rQFbO2z",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Client name": "Kinjal rathod",
+          "Email": "kinjalr704@gmail.com",
+          "Project Name": "Ai automation",
+          "Start Date": "2026-04-18",
+          "Project Description ": "Automated task",
+          "submittedAt": "2026-04-17T06:46:30.599-04:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8730c2ef-6bc1-4940-a6f5-a483806be04a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+  },
+  "id": "RAmUDyluBp1Pk4LJ",
+  "tags": []
+}
